@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/Hunter-Hancock/dbproject/app"
@@ -16,7 +16,7 @@ func RegisterRoutes() *chi.Mux {
 
 	app, err := app.NewApplication()
 	if err != nil {
-		fmt.Println(err)
+		log.Fatalf("initialize application: %v", err)
 	}
 
 	r.Use(middleware.Recoverer)

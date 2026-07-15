@@ -1,6 +1,9 @@
 package app
 
 import (
+	"errors"
+	"os"
+
 	"github.com/Hunter-Hancock/dbproject/db"
 	"github.com/Hunter-Hancock/dbproject/handler"
 	mw "github.com/Hunter-Hancock/dbproject/middleware"
@@ -23,12 +26,17 @@ type Application struct {
 }
 
 func NewApplication() (*Application, error) {
+	sessionKey := os.Getenv("SESSION_KEY")
+	if len(sessionKey) < 32 {
+		return nil, errors.New("SESSION_KEY must be at least 32 characters")
+	}
+
 	sql, err := db.Open()
 	if err != nil {
 		return nil, err
 	}
 
-	store := sessions.NewCookieStore([]byte("SuperSecret"))
+	store := sessions.NewCookieStore([]byte(sessionKey))
 
 	sessionManager := session.NewSessionManager(store)
 

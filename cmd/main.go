@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
 
 	"github.com/Hunter-Hancock/dbproject/routes"
@@ -16,5 +17,7 @@ func main() {
 
 	fmt.Println("Server Started")
 
-	server.ListenAndServe()
+	if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		log.Fatal(err)
+	}
 }

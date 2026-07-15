@@ -4,9 +4,7 @@ services:
     env_file: .env
     ports:
       - 3000:3000
-    command: ["sh", "-c", "chmod +x ./wait-for-db.sh && ./wait-for-db.sh && /dbproject/bin/migrate up && /dbproject/bin/dbproject"]
-    volumes:
-      - ./wait-for-db.sh:/wait-for-db.sh:ro  # Mount wait script as read-only
+    command: ["sh", "-c", "until nc -z db 1433; do echo 'Waiting for database...'; sleep 5; done; /dbproject/bin/migrate up && /dbproject/bin/dbproject"]
 
   db:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -20,5 +18,4 @@ services:
       - db-data:/var/lib/mssql/data
 
 volumes:
-  wait-for-db-script: {}
   db-data: {}
